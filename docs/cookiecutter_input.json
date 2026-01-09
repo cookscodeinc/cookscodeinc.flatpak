@@ -24,7 +24,7 @@
         "lstrip_blocks": true,
         "trim_blocks": true
     },
-    "_output_dir": "/home/user/projects",
+    "_output_dir": "/home/user/projects/jcook3701.flatpak/.git/cookiecutter",
     "_repo_dir": "/home/user/.cookiecutters/ansible-galaxy-cookiecutter",
     "_template": "git@github.com:jcook3701/ansible-galaxy-cookiecutter.git",
     "add_github_docs": true,
