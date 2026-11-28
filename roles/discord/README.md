@@ -26,4 +26,4 @@ $ ansible-playbook jcook3701.flatpak.discord.yml -K -e "discord_state=absent"
 
 ## Author Information
 
-Maintained by **Jared Cook** as part of the core infrastructure and container management ecosystem.
+Maintained by **Jared W. Cook** as part of the core infrastructure and container management ecosystem.

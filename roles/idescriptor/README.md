@@ -26,4 +26,4 @@ $ ansible-playbook jcook3701.flatpak.idescriptor.yml -K -e "idescriptor_state=ab
 
 ## Author Information
 
-Maintained by **Jared Cook** as part of the core infrastructure and container management ecosystem.
+Maintained by **Jared W. Cook** as part of the core infrastructure and container management ecosystem.
