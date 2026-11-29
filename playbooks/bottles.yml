@@ -9,4 +9,4 @@
   tasks:
     - name: Install Bottles
       ansible.builtin.include_role:
-        name: jcook3701.flatpak.bottles
+        name: cookscodeinc.flatpak.bottles

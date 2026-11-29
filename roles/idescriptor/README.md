@@ -15,13 +15,13 @@ iDescriptor is a free, open-source, and cross-platform desktop management tool f
 **Install:**
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.idescriptor.yml -K
+$ ansible-playbook cookscodeinc.flatpak.idescriptor.yml -K
 ```
 
 **Uninstall:**
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.idescriptor.yml -K -e "idescriptor_state=absent"
+$ ansible-playbook cookscodeinc.flatpak.idescriptor.yml -K -e "idescriptor_state=absent"
 ```
 
 ## Author Information

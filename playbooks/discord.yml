@@ -13,4 +13,4 @@
 
     - name: Install Discord
       ansible.builtin.include_role:
-        name: jcook3701.flatpak.discord
+        name: cookscodeinc.flatpak.discord

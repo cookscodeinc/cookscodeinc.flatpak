@@ -9,4 +9,4 @@
   tasks:
     - name: Install Deskflow
       ansible.builtin.include_role:
-        name: jcook3701.flatpak.deskflow
+        name: cookscodeinc.flatpak.deskflow

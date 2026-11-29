@@ -13,4 +13,4 @@
 
     - name: Install Github Desktop
       ansible.builtin.include_role:
-        name: jcook3701.flatpak.github_desktop
+        name: cookscodeinc.flatpak.github_desktop

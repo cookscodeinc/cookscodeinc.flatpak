@@ -15,13 +15,13 @@
 **Install:** Flatpak Authenticator Application.
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.authenticator.yml -K
+$ ansible-playbook cookscodeinc.flatpak.authenticator.yml -K
 ```
 
 **Uninstall:** Flatpak Authenticator Application.
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.authenticator.yml -K -e "authenticator_state=absent"
+$ ansible-playbook cookscodeinc.flatpak.authenticator.yml -K -e "authenticator_state=absent"
 ```
 
 ## Author Information

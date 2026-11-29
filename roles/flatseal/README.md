@@ -15,13 +15,13 @@
 Install **Flatseal** Flatpak Application.  
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.flatseal.yml -K
+$ ansible-playbook cookscodeinc.flatpak.flatseal.yml -K
 ```
 
 Uninstall **Flatseal** Flatpak Application.  
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.flatseal.yml -K -e "flatseal_state=absent"
+$ ansible-playbook cookscodeinc.flatpak.flatseal.yml -K -e "flatseal_state=absent"
 ```
 
 ## Author Information
