@@ -15,15 +15,15 @@
 **Install:**
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.github_desktop.yml -K
+$ ansible-playbook cookscodeinc.flatpak.github_desktop.yml -K
 ```
 
 **Uninstall:**
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.github_desktop.yml -K -e "github_desktop_state=absent"
+$ ansible-playbook cookscodeinc.flatpak.github_desktop.yml -K -e "github_desktop_state=absent"
 ```
 
 ## Author Information
 
-Maintained by **Jared Cook** as part of the core infrastructure and container management ecosystem.
+Maintained by **Jared W. Cook** as part of the core infrastructure and container management ecosystem.

@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: Copyright © 2026, Jared Cook
+# SPDX-FileCopyrightText: Copyright © 2026, Jared W. Cook
 # SPDX-License-Identifier: AGPL-3.0-or-later
 ---
 galaxy_info:
-  author: "Jared Cook"
+  author: "Jared W. Cook"
   description: "Install Flatseal flatpak."
   company: "Cook's Code, Inc."
   license: "AGPL-3.0-or-later"
@@ -27,4 +27,4 @@ galaxy_info:
     - apps
 
 dependencies:
-  - role: jcook3701.pkgs.flatpak
+  - role: cookscodeinc.pkgs.flatpak
