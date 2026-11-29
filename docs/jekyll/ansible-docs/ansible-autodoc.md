@@ -2,7 +2,7 @@
 title: ansible-autodoc
 layout: default
 nav_order: 1
-parent: jcook3701.flatpak
+parent: cookscodeinc.flatpak
 ---
 #  cookscodeinc.flatpak
 

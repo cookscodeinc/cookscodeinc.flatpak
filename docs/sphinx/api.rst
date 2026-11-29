@@ -1,5 +1,5 @@
 flatpak documentation
-====================================
+=====================
 
 .. toctree::
    :maxdepth: 2

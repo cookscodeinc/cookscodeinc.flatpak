@@ -1,69 +1,50 @@
-# {{ site.title }}
+# flatpak
 
-[![License](https://img.shields.io/github/license/{{ site.github_username }}{{ site.baseurl }})](LICENSE.md)
+[![License](https://img.shields.io/github/license/cookscodeinc/cookscodeinc.flatpak)](https://github.com/cookscodeinc/cookscodeinc.flatpak/blob/main/LICENSE.md)
+[![Deploy website](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/jekyll-gh-pages.yml/badge.svg)](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/jekyll-gh-pages.yml)
 
-**Author:** {{ site.author }}  
-**Version:** {{ site.version }}  
+**Author:** Jared W. Cook
+**Version:** 1.0.0
+**Website:** [https://cookscodeinc.github.io/cookscodeinc.flatpak](https://cookscodeinc.github.io/cookscodeinc.flatpak)
 
 ## Overview
 
-{{ site.description }}  
+Ansible installer for flatpak packages.
 
-***
+## Getting started
 
-**CI/CD Check List:**
+Install the collection from Ansible Galaxy once the new namespace is published:
 
-* ![changelog](https://github.com/jcook3701/jcook3701.flatpak/actions/workflows/changelog.yml/badge.svg)
-* ![dependency-check](https://github.com/jcook3701/jcook3701.flatpak/actions/workflows/dependency-check.yml/badge.svg)
-* ![format-check](https://github.com/jcook3701/jcook3701.flatpak/actions/workflows/format-check.yml/badge.svg)
-* ![lint-check](https://github.com/jcook3701/jcook3701.flatpak/actions/workflows/lint-check.yml/badge.svg)
-* ![security-audit](https://github.com/jcook3701/jcook3701.flatpak/actions/workflows/security-audit.yml/badge.svg)
-* ![spellcheck](https://github.com/jcook3701/jcook3701.flatpak/actions/workflows/spellcheck.yml/badge.svg)
-* ![tests](https://github.com/jcook3701/jcook3701.flatpak/actions/workflows/tests.yml/badge.svg)
-* ![typecheck](https://github.com/jcook3701/jcook3701.flatpak/actions/workflows/typecheck.yml/badge.svg)
-<!-- ![release](https://github.com/jcook3701/jcook3701.flatpak/actions/workflows/release.yml/badge.svg) -->
+```bash
+ansible-galaxy collection install cookscodeinc.flatpak
+```
 
-***
+- [Requirements](https://cookscodeinc.github.io/cookscodeinc.flatpak/manual/setup-guide/requirements)
+- [Installation guide](https://cookscodeinc.github.io/cookscodeinc.flatpak/manual/introduction/installation-guide)
 
-## Usage Examples
+## CI/CD checks
 
-***
+- [![dependency-check](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/dependency-check.yml/badge.svg)](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/dependency-check.yml)
+- [![format-check](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/format-check.yml/badge.svg)](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/format-check.yml)
+- [![lint-check](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/lint-check.yml/badge.svg)](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/lint-check.yml)
+- [![security-audit](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/security-audit.yml/badge.svg)](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/security-audit.yml)
+- [![spellcheck](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/spellcheck.yml/badge.svg)](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/spellcheck.yml)
+- [![tests](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/tests.yml/badge.svg)](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/tests.yml)
+- [![typecheck](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/typecheck.yml/badge.svg)](https://github.com/cookscodeinc/cookscodeinc.flatpak/actions/workflows/typecheck.yml)
 
-## 🌱 Getting Started
+## Documentation
 
-* [Requirements]({{ site.github_io_url }}/manual/setup-guide/requirements)
-* [Installation guide]({{ site.github_io_url }}/manual/introduction/installation-guide)  
+The complete flatpak documentation is available on the [project website](https://cookscodeinc.github.io/cookscodeinc.flatpak).
 
-## 📚 Documentation
 
-The {{ site.title }} documentation is available at [docs]({{ site.github_io_url }}).  
+## Contributing
 
-## 🤝 Contributing
+Issues and pull requests are welcome in the [GitHub repository](https://github.com/cookscodeinc/cookscodeinc.flatpak).
 
-If you're interested in contributing to the {{ site.title }} project:  
+## License
 
-* Start by reading the [contributing guide]({{ site.github_io_url }}/manual/developer-resources/contribute).  
-* Learn how to setup your local environment, in our [developer guide]({{ site.github_io_url }}/manual/contribute/developer-guide).  
-* Look through our [style guide]({{ site.github_io_url }}/manual/contribute/style-guides/index).  
+Copyright (c) 2025-2026, Jared W. Cook
 
-## 🍹 Authors Notes
+This project is licensed under the **AGPL-3.0-or-later License**. See the [LICENSE](https://github.com/cookscodeinc/cookscodeinc.flatpak/blob/main/LICENSE.md) file for the full license text.
 
-## ⚖️ License
-
-{{ site.copyright }}  
-
-This project is licensed under the **{{ site.license }} License**.  
-See the [LICENSE]({{ site.repo_blob }}/LICENSE.md) file for the full license text.  
-
-SPDX-License-Identifier: {{ site.license }}  
-
-<!--
-### TODO's
-
-1. Documentation is currently getting wrong project_slug/name. ❌
-    * Currently path for documentation is just the ```$(project_name)``` and not the ```$(namespace).$(project_name)```.
-2. Finish ci/cd for changelog generation using antsichaut ❌
-3. Decide if i should:  
-    * Create ci/cd for documentation rather than using pre-commit
-
--->
+SPDX-License-Identifier: AGPL-3.0-or-later
