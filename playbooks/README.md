@@ -1,4 +1,4 @@
-# jcook3701.flatpak Galaxy Repository
+# cookscodeinc.flatpak Galaxy Repository
 
 ## Authenticator
 

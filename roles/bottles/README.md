@@ -15,15 +15,15 @@
 Install **Bottles** package from flathub.
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.bottles.yml -K
+$ ansible-playbook cookscodeinc.flatpak.bottles.yml -K
 ```
 
 Uninstall **Bottles** Flatpak Application.  
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.bottles.yml -K -e "bottles_state=absent"
+$ ansible-playbook cookscodeinc.flatpak.bottles.yml -K -e "bottles_state=absent"
 ```
 
 ## Author Information
 
-Maintained by **Jared Cook** as part of the core infrastructure and container management ecosystem.
+Maintained by **Jared W. Cook** as part of the core infrastructure and container management ecosystem.

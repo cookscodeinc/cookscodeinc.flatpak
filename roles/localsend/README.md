@@ -15,15 +15,15 @@
 Install **Localsend** package from flathub.
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.localsend.yml -K
+$ ansible-playbook cookscodeinc.flatpak.localsend.yml -K
 ```
 
 Uninstall **Localsend** package from flathub.
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.localsend.yml -K -e "localsend_state=absent"
+$ ansible-playbook cookscodeinc.flatpak.localsend.yml -K -e "localsend_state=absent"
 ```
 
 ## Author Information
 
-Maintained by **Jared Cook** as part of the core infrastructure and container management ecosystem.
+Maintained by **Jared W. Cook** as part of the core infrastructure and container management ecosystem.
