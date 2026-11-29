@@ -13,4 +13,4 @@
 
     - name: Install Flatseal
       ansible.builtin.include_role:
-        name: jcook3701.flatpak.flatseal
+        name: cookscodeinc.flatpak.flatseal

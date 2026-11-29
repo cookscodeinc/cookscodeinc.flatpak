@@ -13,4 +13,4 @@
 
     - name: Install Warehouse
       ansible.builtin.include_role:
-        name: jcook3701.flatpak.warehouse
+        name: cookscodeinc.flatpak.warehouse

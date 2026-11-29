@@ -30,4 +30,4 @@ galaxy_info:
     - apps
 
 dependencies:
-  - role: jcook3701.pkgs.flatpak
+  - role: cookscodeinc.pkgs.flatpak

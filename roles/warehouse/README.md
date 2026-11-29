@@ -15,13 +15,13 @@
 Install **Warehouse** Flatpak Application.
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.warehouse.yml -K
+$ ansible-playbook cookscodeinc.flatpak.warehouse.yml -K
 ```
 
 Uninstall **Warehouse** Flatpak Application.
 
 ``` shell
-$ ansible-playbook jcook3701.flatpak.warehouse.yml -K -e "warehouse_state=absent"
+$ ansible-playbook cookscodeinc.flatpak.warehouse.yml -K -e "warehouse_state=absent"
 ```
 
 ## Author Information

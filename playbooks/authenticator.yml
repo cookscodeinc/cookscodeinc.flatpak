@@ -13,4 +13,4 @@
 
     - name: Install Authenticator
       ansible.builtin.include_role:
-        name: jcook3701.flatpak.authenticator
+        name: cookscodeinc.flatpak.authenticator
