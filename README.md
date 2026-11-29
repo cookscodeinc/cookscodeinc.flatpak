@@ -1,6 +1,6 @@
 <!--
   Auto-generated file. Do not edit directly.
-  Edit /home/user/projects/jcook3701.flatpak/docs/jekyll/README.md instead.
+  Edit /home/user/projects/cookscodeinc/cookscodeinc.flatpak/docs/jekyll/README.md instead.
   Run ```make readme``` to regenerate this file
 -->
 <h1 id="flatpak">flatpak</h1>
