@@ -69,7 +69,7 @@ build_ignore:
 repository: >-
   https://github.com/cookscodeinc/cookscodeinc.flatpak
 documentation: >-
-  https://github.com/cookscodeinc/cookscodeinc.flatpak/blob/master/README.md
+  https://cookscodeinc.github.io/cookscodeinc.flatpak/
 homepage: >-
   https://github.com/cookscodeinc/cookscodeinc.flatpak
 issues: >-
