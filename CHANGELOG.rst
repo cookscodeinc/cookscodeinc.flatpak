@@ -1,6 +1,6 @@
-===============================
-jcook3701 flatpak Release Notes
-===============================
+==================================
+cookscodeinc flatpak Release Notes
+==================================
 
 .. contents:: Topics
 
@@ -10,19 +10,23 @@ v1.0.0
 Release Summary
 ---------------
 
-This is the initial release of the jcook3701.flatpak collection. Ansible installer for flatpak packages.
-
-Major Changes
--------------
-
-- A major feature change description.
+This is the initial release of the cookscodeinc.flatpak collection. Ansible roles for managing Flatpak packages.
 
 Minor Changes
 -------------
 
-- A minor bug fix or improvement.
+- Add Molecule role contract scenarios and opt-in disposable-target runtime tests.
+- Mirror validated Galaxy collection archives and checksums to GitHub Releases when enabled.
+- Preview project documentation locally with Docker Compose and live reload.
+- Reconcile shared development tooling, protected CLA storage, documentation, and Galaxy publication.
+- Use the shared Cook's Code spelling dictionary and align development dependencies with the collection template.
 
 Breaking Changes / Porting Guide
 --------------------------------
 
-- Detail any changes that break backward compatibility.
+- Use the cookscodeinc namespace and updated fully qualified collection names.
+
+Bugfixes
+--------
+
+- Keep Ansible lint dependencies compatible with Python 3.11.
