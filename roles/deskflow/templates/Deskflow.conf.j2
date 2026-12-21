@@ -22,7 +22,7 @@
 [General]
 autoHide=false
 closeToTray=true
-configFile={{ ansible_facts['env']['HOME'] }}/deskflow.conf
+configFile={{ deskflow_directory.conf }}/deskflow-server.conf
 cryptoEnabled=true
 elevateMode=false
 elevateModeEnum=0
@@ -36,7 +36,7 @@ invertScrollDirection=false
 languageSync=true
 lastVersion=1.17.2.0
 loadFromSystemScope=false
-logFilename={{ ansible_facts['env']['HOME'] }}/deskflow.log
+logFilename={{ deskflow_directory.conf }}/deskflow.log
 logLevel2=0
 logToFile=false
 mainWindowPosition=@Point(1025 298)
