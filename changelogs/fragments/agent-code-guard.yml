@@ -2,3 +2,5 @@
 minor_changes:
   - >-
     tests - ``tests/test_no_agent_code.py`` fails when anything in roles, playbooks or plugins is about AI agents.
+  - >-
+    playbooks - ``github-desktop.yml`` is now ``github_desktop.yml``, the name of its role.
