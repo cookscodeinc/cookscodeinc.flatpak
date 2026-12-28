@@ -15,7 +15,6 @@ The agent container (ALLOWED) is an app like every other container: its own role
 the two plugins that sign in the programs inside it (ENROLLMENT).
 """
 
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -39,26 +38,18 @@ HITS = (
 )
 
 
-# Set by Git for the commands of a hook: they would point Git somewhere else than the folder asked about.
-ELSEWHERE = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")
-
-
-def git(root: Path, *args: str) -> bytes:
-    env = {key: value for key, value in os.environ.items() if key not in ELSEWHERE}
-    return subprocess.run(["git", "-C", str(root), *args], env=env, capture_output=True, check=True).stdout
-
-
 def tracked(root: Path) -> list[str]:
-    """The files Git tracks in roles, playbooks and plugins. Without that list the check fails: it never passes by
-    reading nothing."""
-    try:
-        listed = git(root, "ls-files", "-z", "--", "roles", "playbooks", "plugins")
-    except (OSError, subprocess.CalledProcessError) as error:
-        why = getattr(error, "stderr", b"") or str(error).encode()
-        raise AssertionError(f"Git gave no list of the files in {root}: {why.decode(errors='replace')}") from error
-    files = [os.fsdecode(name) for name in listed.split(b"\0") if name]
-    assert files, f"Git tracks no file in roles, playbooks or plugins of {root}: nothing would be checked"
-    return files
+    """What Git tracks below roles, playbooks and plugins. Without such a list nothing is checked, so that fails."""
+    git = ["git", "-c", "safe.directory=*", "ls-files", "-z", "--"]
+    run = subprocess.run(
+        [*git, "roles", "playbooks", "plugins"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    listed = [path for path in run.stdout.split("\0") if path]
+    assert run.returncode == 0 and listed, f"Git lists no files in {root}: {run.stderr}"
+    return sorted(listed)
 
 
 def is_guide(rel: str) -> bool:
@@ -112,8 +103,8 @@ def planted(tmp_path: Path, files: dict[str, str]) -> set[str]:
     for path, text in {"roles/app/tasks/main.yml": "[]\n", **files}.items():
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / path).write_text(text, encoding="utf-8")
-    git(tmp_path, "init", "-q")
-    git(tmp_path, "add", "-f", ".")
+    for command in (["init", "-q"], ["add", "--all", "--force"]):
+        subprocess.run(["git", *command], cwd=tmp_path, check=True)
     return set(found(tmp_path))
 
 
@@ -150,17 +141,16 @@ def test_only_what_git_tracks_is_read(tmp_path: Path) -> None:
     built.parent.mkdir(parents=True)
     built.write_text("line about an agent\n", encoding="utf-8")
     assert found(root) == {}
-    git(root, "add", "-f", "plugins")
+    subprocess.run(["git", "add", "--force", "plugins"], cwd=root, check=True)
     assert set(found(root)) == {"plugins/example.egg-info/SOURCES.txt"}
 
 
 def test_no_list_from_git_is_a_failure(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
-    (tmp_path / "galaxy.yml").write_text("name: example\n", encoding="utf-8")
     (tmp_path / "roles/app/tasks").mkdir(parents=True)
     (tmp_path / "roles/app/tasks/main.yml").write_text("[]\n", encoding="utf-8")
-    with pytest.raises(AssertionError, match="Git gave no list"):
+    with pytest.raises(AssertionError, match="Git lists no files"):
         found(tmp_path)
-    git(tmp_path, "init", "-q")
-    with pytest.raises(AssertionError, match="Git tracks no file"):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    with pytest.raises(AssertionError, match="Git lists no files"):
         found(tmp_path)
