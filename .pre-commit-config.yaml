@@ -1,4 +1,20 @@
-# ./pre-commit-config.yaml
+# pre-commit-config.yaml for cookscodeinc.flatpak
+#
+# SPDX-FileCopyrightText: Jared W. Cook
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as
+# published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ---
 default_install_hook_types:
   - pre-commit
@@ -7,46 +23,59 @@ default_install_hook_types:
 repos:
 
   - repo: https://github.com/ansible/ansible-lint.git
-    rev: v24.5.0
+    rev: v26.11.1
     hooks:
       - id: ansible-lint
-        pass_filenames: true
+        language_version: "python3.11"
+        args: ["-q"]
+        pass_filenames: false
         stages: [manual]
         additional_dependencies:
-          - ansible-core<2.16
-          - ansible
+          - "ansible-core>=2.16.19,<2.20,!=2.17.*"
+          - "ansible"
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: end-of-file-fixer
+        exclude: "docs/jekyll/ansible-docs/ansible-autodoc.md"
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md, --markdown-linebreak-ext=mdx]
+        exclude: "docs/jekyll/ansible-docs/ansible-autodoc.md"
       - id: mixed-line-ending
         args: [--fix=lf]
       - id: check-yaml
       - id: check-json
-        exclude: "jcook3701.flatpak/docs/cookiecutter_input.json"
+        exclude: "docs/cookiecutter_input.json"
       - id: check-toml
-        exclude: "jcook3701.flatpak/cliff.toml"
+        exclude: "cliff.toml"
       - id: check-case-conflict
       - id: check-added-large-files
       - id: check-symlinks
 
   - repo: https://github.com/psf/black
-    rev: 25.11.0
+    rev: 26.10.1
     hooks:
       - id: black
 
+  - repo: local
+    hooks:
+      - id: generate-docs
+        name: Generate Documentation
+        entry: make build-docs
+        language: system
+        always_run: true
+        pass_filenames: false
+
   - repo: https://github.com/streetsidesoftware/cspell-cli
-    rev: v9.3.3
+    rev: v10.5.0
     hooks:
       - id: cspell
         stages: [commit-msg]
         args: ["--config", "./cspell.json"]
 
   - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v4.3.0
+    rev: v4.5.0
     hooks:
       - id: conventional-pre-commit
         stages: [commit-msg]
