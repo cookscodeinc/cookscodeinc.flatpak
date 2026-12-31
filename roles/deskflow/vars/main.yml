@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright © 2026, Jared W. Cook
+# SPDX-License-Identifier: AGPL-3.0-or-later
+---
+deskflow_directory:
+  # The Flatpak's XDG_CONFIG_HOME/deskflow (what the app sees as ~/.config/deskflow): settings.
+  conf: "{{ ansible_env.HOME }}/.var/app/{{ deskflow_package }}/config/deskflow"
+  # The Flatpak's XDG_STATE_HOME/deskflow (what the app sees as ~/.local/state/deskflow): logs.
+  state: "{{ ansible_env.HOME }}/.var/app/{{ deskflow_package }}/.local/state/deskflow"
